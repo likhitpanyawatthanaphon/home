@@ -4,121 +4,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-
-<title>THANAPHON VIDEO DOWNLOADER</title>
+<meta name="theme-color" content="#111827">
+<title>Fairy Video Downloader</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(140deg,#101827,#173b67);
- color:white;
- min-height:100vh;
+* {
+  box-sizing: border-box;
 }
 
-header{
- text-align:center;
- padding:35px 15px 25px;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
 }
 
-.logo{font-size:48px}
-
-h1{font-size:23px;margin:12px 0}
-
-header p{color:#b8c9df;font-size:14px}
-
-.container{
- max-width:650px;
- margin:auto;
- padding:15px;
+header {
+  padding: 25px 15px;
+  text-align: center;
+  background: linear-gradient(135deg,#6d28d9,#2563eb);
 }
 
-.panel{
- background:#fff;
- color:#172033;
- padding:23px;
- border-radius:20px;
- box-shadow:0 15px 45px #0005;
+header h1 {
+  margin: 0;
+  font-size: 25px;
 }
 
-h2{font-size:21px}
-
-label{
- display:block;
- margin-top:17px;
- font-weight:bold;
- font-size:14px;
+header p {
+  color: #e0e7ff;
+  font-size: 13px;
 }
 
-input{
- width:100%;
- padding:15px;
- margin-top:9px;
- border:1px solid #ccd5e1;
- border-radius:10px;
- font-size:14px;
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 18px;
 }
 
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:10px;
- background:#2563eb;
- color:white;
- font-size:15px;
- font-weight:bold;
- margin-top:12px;
- cursor:pointer;
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  border: 1px solid #334155;
 }
 
-button:disabled{opacity:.5}
-
-.green{background:#059669}
-.dark{background:#334155}
-
-video,iframe{
- width:100%;
- border:0;
- border-radius:12px;
- margin-top:18px;
- background:#000;
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
 }
 
-video{max-height:380px}
-iframe{height:320px}
-
-#status{
- margin-top:15px;
- padding:13px;
- background:#eff6ff;
- color:#1e40af;
- border-radius:10px;
- font-size:13px;
- line-height:1.6;
- overflow-wrap:anywhere;
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
 }
 
-.hidden{display:none}
-
-.info{
- background:#f1f5f9;
- color:#475569;
- padding:13px;
- border-radius:10px;
- font-size:12px;
- line-height:1.7;
- margin-top:18px;
+input:focus {
+  border-color: #a78bfa;
 }
 
-footer{
- text-align:center;
- padding:25px;
- color:#a9bdd6;
- font-size:12px;
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background: #7c3aed;
+  color: white;
+}
+
+.secondary {
+  background: #2563eb;
+  color: white;
+}
+
+.download {
+  background: #059669;
+  color: white;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+video {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: black;
+}
+
+#status {
+  margin-top: 15px;
+  padding: 12px;
+  background: #0f172a;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-size: 12px;
 }
 </style>
 </head>
@@ -126,230 +136,211 @@ footer{
 <body>
 
 <header>
- <div class="logo">🎬</div>
- <h1>THANAPHON VIDEO DOWNLOADER</h1>
- <p>ONLINE VIDEO PREVIEW & DOWNLOAD</p>
+  <h1>🎬 Fairy Video Downloader</h1>
+  <p>MP4 Video Preview & Download</p>
 </header>
 
 <div class="container">
-<div class="panel">
 
-<h2>ดาวน์โหลดวิดีโอออนไลน์</h2>
-<p>ใส่ลิงก์เว็บไซต์หรือ URL วิดีโอ</p>
+  <div class="card">
 
-<label>1. ลิงก์เว็บไซต์ต้นทาง</label>
-<input
- id="pageURL"
- type="url"
- placeholder="https://example.com/video"
->
+    <h3>📥 ดาวน์โหลดวิดีโอ MP4</h3>
 
-<button onclick="previewPage()">
-🔍 ตรวจสอบและดูวิดีโอ
-</button>
+    <label for="videoUrl">
+      วางลิงก์ไฟล์วิดีโอ
+    </label>
 
-<div id="status" aria-live="polite">
-พร้อมใช้งาน กรุณาวางลิงก์เว็บไซต์
-</div>
+    <input
+      type="url"
+      id="videoUrl"
+      placeholder="https://example.com/video.mp4"
+      autocomplete="url"
+    >
 
-<video id="player"
- controls
- playsinline
- preload="metadata"
- class="hidden">
-</video>
+    <button class="primary" onclick="previewVideo()">
+      ▶ ดูตัวอย่างวิดีโอ
+    </button>
 
-<iframe id="webPreview"
- class="hidden"
- title="ตัวอย่างหน้าเว็บไซต์"
- allow="fullscreen"
- referrerpolicy="strict-origin-when-cross-origin">
-</iframe>
+    <button class="secondary" onclick="openVideo()">
+      เปิดวิดีโอจากต้นทาง
+    </button>
 
-<hr style="border:0;border-top:1px solid #e2e8f0;margin:25px 0">
+    <video
+      id="player"
+      controls
+      playsinline
+      preload="metadata"
+      hidden>
+    </video>
 
-<label>2. ลิงก์ไฟล์วิดีโอโดยตรง (ถ้ามี)</label>
+    <button
+      class="download"
+      id="downloadBtn"
+      onclick="downloadVideo()">
+      ⬇ ดาวน์โหลด MP4
+    </button>
 
-<input
- id="mediaURL"
- type="url"
- placeholder="https://example.com/video.mp4"
->
+    <div id="status" role="status" aria-live="polite">
+      กรุณาวางลิงก์ไฟล์ MP4 เพื่อเริ่มต้น
+    </div>
 
-<button class="dark" onclick="previewMedia()">
-▶ แสดงตัวอย่างวิดีโอ
-</button>
+  </div>
 
-<button class="green"
- id="downloadBtn"
- onclick="downloadVideo()"
- disabled>
-⬇ ดาวน์โหลดวิดีโอ
-</button>
+  <div class="card">
+    <h3>ℹ️ วิธีใช้งาน</h3>
 
-<div class="info">
-<strong>รูปแบบที่รองรับ</strong><br>
-MP4 / WebM / MOV / M4V / OGV
+    <p class="info">
+      1. คัดลอกลิงก์ไฟล์ MP4 ที่คุณมีสิทธิ์ดาวน์โหลด<br>
+      2. วางลิงก์ในช่องด้านบน<br>
+      3. กดดูตัวอย่างวิดีโอ<br>
+      4. กดดาวน์โหลด MP4<br>
+      5. บน iPhone เลือกบันทึกลงแอป Files
+    </p>
+  </div>
 
-<br><br>
-หมายเหตุ: การแสดงตัวอย่างหน้าเว็บไซต์ขึ้นอยู่กับ
-การอนุญาต iframe ของเว็บไซต์ต้นทาง
-การดาวน์โหลดต้องใช้ URL ไฟล์วิดีโอที่เซิร์ฟเวอร์อนุญาต
-และอนุญาต CORS
-</div>
+  <div class="card">
+    <h3>⚠️ ข้อจำกัด</h3>
+    <p class="info">
+      เว็บไซต์นี้รองรับลิงก์ไฟล์วิดีโอโดยตรง
+      ไม่สามารถแปลงหน้ารวมอนิเมะเป็นไฟล์ MP4 ได้
+      การดาวน์โหลดข้ามโดเมนต้องได้รับอนุญาตจากเซิร์ฟเวอร์
+      ผ่าน CORS ด้วย
+    </p>
+  </div>
 
-</div>
 </div>
 
 <footer>
-© 2026 THANAPHON VIDEO DOWNLOADER
+  Fairy Video Downloader © 2026
 </footer>
 
 <script>
-const pageURL = document.getElementById("pageURL");
-const mediaURL = document.getElementById("mediaURL");
+const input = document.getElementById("videoUrl");
 const player = document.getElementById("player");
-const iframe = document.getElementById("webPreview");
 const statusBox = document.getElementById("status");
 const downloadBtn = document.getElementById("downloadBtn");
 
-let currentMedia = "";
+let currentObjectURL = null;
 
-function message(text){
- statusBox.textContent = text;
-}
+function getVideoURL() {
+  const value = input.value.trim();
 
-function validURL(value){
- try{
-  const u = new URL(value.trim());
-  if(!["http:","https:"].includes(u.protocol)) return null;
-  return u.href;
- }catch(e){
-  return null;
- }
-}
-
-function clearPreview(){
- player.pause();
- player.removeAttribute("src");
- player.load();
- player.classList.add("hidden");
-
- iframe.removeAttribute("src");
- iframe.classList.add("hidden");
-
- currentMedia = "";
- downloadBtn.disabled = true;
-}
-
-function previewPage(){
- clearPreview();
-
- const url = validURL(pageURL.value);
-
- if(!url){
-  message("กรุณาใส่ URL เว็บไซต์ที่ถูกต้อง");
-  return;
- }
-
- pageURL.value = url;
-
- // ทดลองว่าเป็นไฟล์วิดีโอโดยตรงหรือไม่
- player.src = url;
- player.classList.remove("hidden");
-
- player.onloadedmetadata = function(){
-  currentMedia = url;
-  mediaURL.value = url;
-  downloadBtn.disabled = false;
-  message("ตรวจพบไฟล์วิดีโอ สามารถดูตัวอย่างได้");
- };
-
- player.onerror = function(){
-  player.classList.add("hidden");
-
-  // แสดงหน้าเว็บไซต์ต้นทาง ถ้าอนุญาต iframe
-  iframe.src = url;
-  iframe.classList.remove("hidden");
-
-  message(
-   "ลิงก์นี้อาจเป็นหน้าเว็บไซต์ ไม่ใช่ไฟล์วิดีโอโดยตรง หากเว็บไซต์อนุญาตจะแสดงตัวอย่างด้านล่าง กรุณาใส่ URL ไฟล์วิดีโอในช่องที่ 2 เพื่อดาวน์โหลด"
-  );
- };
-}
-
-function previewMedia(){
- clearPreview();
-
- const url = validURL(mediaURL.value);
-
- if(!url){
-  message("กรุณาใส่ URL ไฟล์วิดีโอที่ถูกต้อง");
-  return;
- }
-
- player.src = url;
- player.classList.remove("hidden");
-
- player.onloadedmetadata = function(){
-  currentMedia = url;
-  downloadBtn.disabled = false;
-  message("พบไฟล์วิดีโอแล้ว สามารถเล่นและดาวน์โหลดได้");
- };
-
- player.onerror = function(){
-  message(
-   "ไม่สามารถเล่นวิดีโอได้ กรุณาตรวจสอบ URL และสิทธิ์การเข้าถึง"
-  );
- };
-}
-
-async function downloadVideo(){
- if(!currentMedia) return;
-
- downloadBtn.disabled = true;
- message("กำลังเตรียมไฟล์ดาวน์โหลด...");
-
- try{
-  const response = await fetch(currentMedia);
-
-  if(!response.ok){
-   throw new Error("HTTP "+response.status);
+  if (!value) {
+    throw new Error("กรุณาใส่ URL วิดีโอ");
   }
 
-  const blob = await response.blob();
+  const url = new URL(value);
 
-  if(!blob.type.startsWith("video/")){
-   throw new Error("เซิร์ฟเวอร์ไม่ได้ส่งไฟล์วิดีโอ");
+  if (url.protocol !== "https:" &&
+      url.protocol !== "http:") {
+    throw new Error("รองรับเฉพาะ HTTP และ HTTPS");
   }
 
-  const blobURL = URL.createObjectURL(blob);
-  const a = document.createElement("a");
+  if (/\/genre\/|\/page\/\d+/i.test(url.pathname)) {
+    throw new Error(
+      "ลิงก์นี้เป็นหน้ารวมอนิเมะ ไม่ใช่ลิงก์ไฟล์ MP4 โดยตรง"
+    );
+  }
 
-  const path = new URL(currentMedia).pathname;
-  const name = path.split("/").pop() || "video.mp4";
+  return url.href;
+}
 
-  a.href = blobURL;
-  a.download = name;
+function showStatus(message) {
+  statusBox.textContent = message;
+}
 
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+function previewVideo() {
+  try {
+    const url = getVideoURL();
 
-  setTimeout(()=>{
-   URL.revokeObjectURL(blobURL);
-  },60000);
+    if (currentObjectURL) {
+      URL.revokeObjectURL(currentObjectURL);
+      currentObjectURL = null;
+    }
 
-  message("เริ่มดาวน์โหลดไฟล์แล้ว");
+    player.src = url;
+    player.hidden = false;
+    player.load();
 
- }catch(error){
-  message(
-   "ดาวน์โหลดไม่สำเร็จ: "+error.message+
-   " กรุณาตรวจสอบ CORS หรือใช้ปุ่มดาวน์โหลดของเว็บไซต์ต้นทาง"
-  );
- }finally{
-  downloadBtn.disabled = false;
- }
+    player.onerror = () => {
+      showStatus(
+        "ไม่สามารถเล่นวิดีโอได้ อาจเกิดจาก URL ไม่ถูกต้อง " +
+        "หรือเซิร์ฟเวอร์ไม่อนุญาตให้เข้าถึง"
+      );
+    };
+
+    showStatus("กำลังโหลดตัวอย่างวิดีโอ...");
+
+  } catch (error) {
+    showStatus(error.message);
+  }
+}
+
+function openVideo() {
+  try {
+    const url = getVideoURL();
+    window.open(url, "_blank", "noopener");
+    showStatus("เปิดลิงก์วิดีโอในแท็บใหม่แล้ว");
+  } catch (error) {
+    showStatus(error.message);
+  }
+}
+
+async function downloadVideo() {
+  let url;
+
+  try {
+    url = getVideoURL();
+  } catch (error) {
+    showStatus(error.message);
+    return;
+  }
+
+  downloadBtn.disabled = true;
+  showStatus("กำลังตรวจสอบและดาวน์โหลดไฟล์...");
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("เซิร์ฟเวอร์ไม่สามารถส่งไฟล์ได้");
+    }
+
+    const type = response.headers.get("content-type") || "";
+
+    if (!type.toLowerCase().startsWith("video/") &&
+        !type.includes("application/octet-stream")) {
+      throw new Error("URL นี้ไม่ใช่ไฟล์วิดีโอที่รองรับ");
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.size) {
+      throw new Error("ไฟล์วิดีโอว่างเปล่า");
+    }
+
+    currentObjectURL = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = currentObjectURL;
+    link.download = "fairy-video.mp4";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    showStatus(
+      "เริ่มดาวน์โหลดแล้ว หากใช้ iPhone ให้ตรวจสอบในแอป Files"
+    );
+
+  } catch (error) {
+    showStatus(
+      "ดาวน์โหลดไม่สำเร็จ: " + error.message +
+      "\nอาจเกิดจาก CORS หรือข้อจำกัดของเว็บไซต์ต้นทาง"
+    );
+  } finally {
+    downloadBtn.disabled = false;
+  }
 }
 </script>
 
