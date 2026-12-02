@@ -4,280 +4,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
-<title>Fairy Video Downloader V2</title>
-
+<title>Video Downloader</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#0f172a;
- color:white;
- font-family:Arial,sans-serif;
+body {
+  background:#111827;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  padding:30px 15px;
 }
-header{
- padding:28px 15px;
- text-align:center;
- background:linear-gradient(135deg,#6d28d9,#2563eb);
+.container {
+  max-width:450px;
+  margin:auto;
+  background:#1f2937;
+  padding:25px;
+  border-radius:15px;
 }
-header h1{margin:0;font-size:24px}
-header p{font-size:13px;color:#ddd}
-.container{
- max-width:650px;
- margin:25px auto;
- padding:15px;
+input,button {
+  box-sizing:border-box;
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:8px;
+  border:0;
 }
-.card{
- background:#1e293b;
- padding:20px;
- border-radius:16px;
- margin-bottom:18px;
- border:1px solid #334155;
+button {
+  background:#7c3aed;
+  color:white;
+  font-size:16px;
 }
-label{display:block;margin-bottom:10px;font-weight:bold}
-input{
- width:100%;
- padding:15px;
- border-radius:10px;
- background:#0f172a;
- color:white;
- border:1px solid #475569;
- font-size:14px;
-}
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:10px;
- margin-top:12px;
- font-weight:bold;
- font-size:15px;
- cursor:pointer;
-}
-.primary{background:#7c3aed;color:white}
-.blue{background:#2563eb;color:white}
-.green{background:#059669;color:white}
-.gray{background:#475569;color:white}
-video{
- width:100%;
- margin-top:15px;
- background:black;
- border-radius:10px;
-}
-#status{
- margin-top:15px;
- background:#0f172a;
- padding:14px;
- border-radius:10px;
- font-size:13px;
- line-height:1.8;
- overflow-wrap:anywhere;
-}
-.info{font-size:12px;color:#94a3b8;line-height:1.8}
-footer{text-align:center;color:#64748b;padding:20px}
+video {width:100%;margin-top:15px;}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>🎬 Fairy Video Downloader</h1>
-<p>Version 2.0 | iPhone Edition</p>
-</header>
-
 <div class="container">
-
-<div class="card">
-
-<h3>📥 ดาวน์โหลดวิดีโอ</h3>
-
-<label for="url">URL วิดีโอ MP4</label>
+<h2>Video Downloader</h2>
+<p>วาง URL ไฟล์วิดีโอ MP4</p>
 
 <input id="url" type="url"
 placeholder="https://example.com/video.mp4">
 
-<button class="primary" onclick="preview()">
-▶ ดูตัวอย่างวิดีโอ
-</button>
+<button onclick="preview()">ดูตัวอย่างวิดีโอ</button>
 
-<button class="blue" onclick="openOriginal()">
-เปิดวิดีโอต้นทาง
-</button>
+<video id="player" controls hidden></video>
 
-<video id="player" controls playsinline hidden></video>
-
-<button class="green" onclick="downloadFile()">
-⬇ ดาวน์โหลดวิดีโอ
-</button>
-
-<button class="gray" onclick="shareVideo()">
-↗ แชร์ / บันทึกไฟล์
-</button>
-
-<div id="status" role="status" aria-live="polite">
-พร้อมใช้งาน กรุณาใส่ URL ไฟล์ MP4
+<button onclick="downloadVideo()">ดาวน์โหลด MP4</button>
+<p id="status"></p>
 </div>
-
-</div>
-
-<div class="card">
-<h3>📱 วิธีบันทึกบน iPhone</h3>
-<p class="info">
-1. ใส่ URL ไฟล์ MP4 โดยตรง<br>
-2. กดเปิดวิดีโอต้นทาง<br>
-3. หากวิดีโอเปิดได้ ให้ใช้เมนูแชร์ของ Safari<br>
-4. เลือกบันทึกไปยังแอป Files
-</p>
-</div>
-
-<div class="card">
-<h3>⚠️ ข้อจำกัด</h3>
-<p class="info">
-รองรับไฟล์วิดีโอที่เข้าถึงได้และได้รับอนุญาตเท่านั้น
-ไม่สามารถแปลงหน้ารวมอนิเมะเป็น MP4
-หรือข้ามข้อจำกัด CORS และระบบป้องกันของเว็บไซต์ได้
-</p>
-</div>
-
-</div>
-
-<footer>Fairy Video Downloader © 2026</footer>
 
 <script>
-const urlInput = document.getElementById("url");
-const player = document.getElementById("player");
-const statusBox = document.getElementById("status");
-
-function status(message){
- statusBox.textContent = message;
+function preview() {
+  const url = document.getElementById("url").value.trim();
+  if (!url) return alert("กรุณาใส่ URL");
+  const video = document.getElementById("player");
+  video.src = url;
+  video.hidden = false;
+  video.load();
 }
 
-function getURL(){
- const value = urlInput.value.trim();
+function downloadVideo() {
+  const url = document.getElementById("url").value.trim();
+  if (!url) return alert("กรุณาใส่ URL");
 
- if(!value){
-  throw new Error("กรุณาใส่ URL ก่อน");
- }
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "video.mp4";
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.click();
 
- const parsed = new URL(value);
-
- if(!["http:","https:"].includes(parsed.protocol)){
-  throw new Error("URL ไม่ถูกต้อง");
- }
-
- if(/\/genre\/|\/page\/\d+/i.test(parsed.pathname)){
-  throw new Error(
-   "ลิงก์นี้เป็นหน้ารวมอนิเมะ ไม่ใช่ไฟล์ MP4 โดยตรง"
-  );
- }
-
- return parsed.href;
-}
-
-function preview(){
- try{
-  const link = getURL();
-
-  player.hidden = false;
-  player.src = link;
-  player.load();
-
-  player.onerror = function(){
-   status("ไม่สามารถเล่นไฟล์ได้ กรุณาตรวจสอบ URL หรือสิทธิ์การเข้าถึง");
-  };
-
-  status("กำลังเปิดตัวอย่างวิดีโอ");
-
- }catch(error){
-  status(error.message);
- }
-}
-
-function openOriginal(){
- try{
-  const link = getURL();
-  window.open(link,"_blank","noopener");
-  status("เปิดลิงก์ต้นทางแล้ว หากไม่เปิด ให้ตรวจสอบการตั้งค่า Safari");
- }catch(error){
-  status(error.message);
- }
-}
-
-async function downloadFile(){
- let link;
-
- try{
-  link = getURL();
- }catch(error){
-  status(error.message);
-  return;
- }
-
- status("กำลังตรวจสอบไฟล์ กรุณารอสักครู่");
-
- try{
-  const response = await fetch(link);
-
-  if(!response.ok){
-   throw new Error("เซิร์ฟเวอร์ไม่สามารถส่งไฟล์ได้");
-  }
-
-  const type = response.headers.get("content-type") || "";
-
-  if(!type.toLowerCase().startsWith("video/") &&
-     !type.includes("application/octet-stream")){
-   throw new Error("ปลายทางไม่ได้ส่งไฟล์วิดีโอ");
-  }
-
-  const blob = await response.blob();
-
-  if(!blob.size){
-   throw new Error("ไฟล์ว่างเปล่า");
-  }
-
-  const objectURL = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-
-  anchor.href = objectURL;
-  anchor.download = "fairy-video.mp4";
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-
-  status("ส่งคำสั่งดาวน์โหลดแล้ว หากไม่พบไฟล์ ให้ลองเปิดไฟล์และบันทึกผ่าน Safari");
-
-  setTimeout(()=>{
-   URL.revokeObjectURL(objectURL);
-  },60000);
-
- }catch(error){
-  status("ดาวน์โหลดไม่สำเร็จ: "+error.message+
-  "\nลองใช้ปุ่มเปิดวิดีโอต้นทางแทน หากเซิร์ฟเวอร์อนุญาต");
- }
-}
-
-async function shareVideo(){
- try{
-  const link = getURL();
-
-  if(navigator.share){
-   await navigator.share({
-    title:"Fairy Video",
-    url:link
-   });
-   status("เปิดเมนูแชร์แล้ว");
-  }else{
-   window.open(link,"_blank");
-   status("เปิดไฟล์ในแท็บใหม่แล้ว");
-  }
-
- }catch(error){
-  if(error.name !== "AbortError"){
-   status("ไม่สามารถเปิดเมนูแชร์ได้: "+error.message);
-  }
- }
+  document.getElementById("status").textContent =
+    "หากเซิร์ฟเวอร์อนุญาต จะเริ่มดาวน์โหลด";
 }
 </script>
-
 </body>
 </html>
