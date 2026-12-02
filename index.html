@@ -1,81 +1,332 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fairy Video Downloader</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background:#111827;
-  color:white;
-  font-family:Arial,sans-serif;
-  text-align:center;
-  padding:30px 15px;
+  margin: 0;
+  padding: 20px;
+  background: #090d18;
+  color: white;
+  font-family: Arial, sans-serif;
 }
+
 .container {
-  max-width:450px;
-  margin:auto;
-  background:#1f2937;
-  padding:25px;
-  border-radius:15px;
+  max-width: 650px;
+  margin: auto;
 }
-input,button {
-  box-sizing:border-box;
-  width:100%;
-  padding:14px;
-  margin:10px 0;
-  border-radius:8px;
-  border:0;
+
+.header {
+  text-align: center;
+  padding: 25px 10px;
 }
+
+.header h1 {
+  color: #bd8cff;
+  font-size: 28px;
+}
+
+.header p {
+  color: #aaa;
+}
+
+.card {
+  background: #171e30;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 15px;
+  border: 1px solid #303b55;
+}
+
+h3 {
+  color: #d0a7ff;
+  margin-top: 0;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 9px;
+  border: 1px solid #49546e;
+  background: #0b1220;
+  color: white;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
 button {
-  background:#7c3aed;
-  color:white;
-  font-size:16px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+  cursor: pointer;
 }
-video {width:100%;margin-top:15px;}
+
+button:active {
+  opacity: .7;
+}
+
+.green {
+  background: #059669;
+}
+
+.gray {
+  background: #475569;
+}
+
+video {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: black;
+}
+
+iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 15px;
+  background: white;
+}
+
+.status {
+  color: #a5b4fc;
+  font-size: 13px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  padding: 20px;
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
-<h2>Video Downloader</h2>
-<p>วาง URL ไฟล์วิดีโอ MP4</p>
 
-<input id="url" type="url"
-placeholder="https://example.com/video.mp4">
+<div class="header">
+<h1>FAIRY VIDEO DOWNLOADER</h1>
+<p>Video Preview & MP4 Downloader</p>
+</div>
 
-<button onclick="preview()">ดูตัวอย่างวิดีโอ</button>
+<!-- WEBSITE SECTION -->
+<div class="card">
 
-<video id="player" controls hidden></video>
+<h3>01. เปิดเว็บไซต์วิดีโอ</h3>
 
-<button onclick="downloadVideo()">ดาวน์โหลด MP4</button>
-<p id="status"></p>
+<input
+id="pageUrl"
+type="url"
+placeholder="ใส่ URL เว็บไซต์">
+
+<button onclick="openWebsite()">
+เปิดเว็บไซต์
+</button>
+
+<div id="websiteStatus" class="status"></div>
+
+<div id="websiteArea"></div>
+
+</div>
+
+<!-- MP4 SECTION -->
+<div class="card">
+
+<h3>02. ดาวน์โหลดวิดีโอ MP4</h3>
+
+<input
+id="videoUrl"
+type="url"
+placeholder="ใส่ URL ไฟล์ MP4">
+
+<button onclick="previewVideo()">
+ดูตัวอย่างวิดีโอ
+</button>
+
+<video id="player" controls playsinline hidden></video>
+
+<button class="green" onclick="downloadVideo()">
+ดาวน์โหลดวิดีโอ
+</button>
+
+<div id="videoStatus" class="status"></div>
+
+</div>
+
+<!-- HELP -->
+<div class="card">
+
+<h3>03. วิธีใช้งาน</h3>
+
+<p>1. วาง URL เว็บไซต์ในช่องแรก</p>
+<p>2. กดเปิดเว็บไซต์</p>
+<p>3. หากมี URL ไฟล์ MP4 ที่ได้รับอนุญาต ให้นำมาวางในช่องที่สอง</p>
+<p>4. กดดูตัวอย่างและดาวน์โหลด</p>
+
+</div>
+
+<div class="footer">
+FAIRY VIDEO DOWNLOADER V2.0
+</div>
+
 </div>
 
 <script>
-function preview() {
-  const url = document.getElementById("url").value.trim();
-  if (!url) return alert("กรุณาใส่ URL");
-  const video = document.getElementById("player");
-  video.src = url;
-  video.hidden = false;
-  video.load();
+
+function openWebsite() {
+
+  const url = document.getElementById("pageUrl").value.trim();
+  const status = document.getElementById("websiteStatus");
+  const area = document.getElementById("websiteArea");
+
+  if (!url) {
+    alert("กรุณาใส่ URL เว็บไซต์");
+    return;
+  }
+
+  try {
+    const parsed = new URL(url);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error();
+    }
+
+    area.innerHTML = "";
+
+    const link = document.createElement("a");
+    link.href = parsed.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "เปิดเว็บไซต์ในแท็บใหม่";
+    link.style.color = "#c4b5fd";
+
+    area.appendChild(link);
+
+    status.textContent =
+      "เปิดลิงก์ในแท็บใหม่ หากเว็บไซต์ไม่อนุญาตให้ฝังหน้าเว็บ จะยังสามารถเข้าชมผ่านแท็บใหม่ได้";
+
+    window.open(parsed.href, "_blank", "noopener");
+
+  } catch (error) {
+    status.textContent = "URL ไม่ถูกต้อง";
+  }
 }
 
-function downloadVideo() {
-  const url = document.getElementById("url").value.trim();
-  if (!url) return alert("กรุณาใส่ URL");
+function previewVideo() {
 
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "video.mp4";
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.click();
+  const url = document.getElementById("videoUrl").value.trim();
+  const player = document.getElementById("player");
+  const status = document.getElementById("videoStatus");
 
-  document.getElementById("status").textContent =
-    "หากเซิร์ฟเวอร์อนุญาต จะเริ่มดาวน์โหลด";
+  if (!url) {
+    alert("กรุณาใส่ URL วิดีโอ");
+    return;
+  }
+
+  try {
+    const parsed = new URL(url);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error();
+    }
+
+    player.src = parsed.href;
+    player.hidden = false;
+    player.load();
+
+    status.textContent =
+      "กำลังโหลดตัวอย่าง หากเล่นไม่ได้ อาจเป็นเพราะรูปแบบไฟล์หรือสิทธิ์การเข้าถึง";
+
+  } catch (error) {
+    status.textContent = "URL ไม่ถูกต้อง";
+  }
 }
+
+async function downloadVideo() {
+
+  const url = document.getElementById("videoUrl").value.trim();
+  const status = document.getElementById("videoStatus");
+
+  if (!url) {
+    alert("กรุณาใส่ URL MP4");
+    return;
+  }
+
+  try {
+
+    const parsed = new URL(url);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error();
+    }
+
+    status.textContent = "กำลังตรวจสอบไฟล์...";
+
+    const response = await fetch(parsed.href);
+
+    if (!response.ok) {
+      throw new Error("เซิร์ฟเวอร์ไม่อนุญาตให้ดาวน์โหลด");
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.size) {
+      throw new Error("ไม่พบข้อมูลวิดีโอ");
+    }
+
+    const objectUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = "video.mp4";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+
+    status.textContent =
+      "ส่งคำขอดาวน์โหลดแล้ว หากเบราว์เซอร์อนุญาตจะบันทึกไฟล์ให้";
+
+  } catch (error) {
+
+    status.textContent =
+      "ดาวน์โหลดไม่สำเร็จ: " + error.message +
+      " อาจเกิดจาก CORS หรือการจำกัดสิทธิ์ของเซิร์ฟเวอร์";
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "ลองเปิด URL วิดีโอโดยตรง";
+    link.style.color = "#c4b5fd";
+    link.style.display = "block";
+    link.style.marginTop = "12px";
+
+    status.appendChild(link);
+  }
+}
+
 </script>
+
 </body>
 </html>
