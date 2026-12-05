@@ -1,332 +1,443 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fairy Video Downloader</title>
+<meta name="theme-color" content="#18334e">
+<title>Resume | ธนพนธ์ ลิขิตปัญญาวัฒน์</title>
+<meta name="description" content="ประวัติการทำงานและประวัติการศึกษา ด้านอาชีวอนามัยและความปลอดภัย">
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --navy: #19334f;
+  --teal: #36777b;
+  --light: #edf3f5;
+  --text: #263746;
+  --muted: #60717c;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 20px;
-  background: #090d18;
-  color: white;
-  font-family: Arial, sans-serif;
+  padding: 35px 15px;
+  background: #e9edef;
+  color: var(--text);
+  font-family: 'Sarabun', sans-serif;
+  line-height: 1.55;
 }
 
-.container {
-  max-width: 650px;
+.resume {
+  max-width: 1100px;
   margin: auto;
+  background: white;
+  padding: 42px;
+  box-shadow: 0 8px 35px rgba(0,0,0,.09);
 }
 
 .header {
-  text-align: center;
-  padding: 25px 10px;
+  margin-bottom: 24px;
 }
 
-.header h1 {
-  color: #bd8cff;
-  font-size: 28px;
+.name {
+  font-size: clamp(25px, 4vw, 39px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  margin: 0;
 }
 
-.header p {
-  color: #aaa;
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(14px, 2vw, 23px);
+  color: var(--teal);
+  font-weight: 700;
+  letter-spacing: .5px;
+  margin-top: 5px;
 }
 
-.card {
-  background: #171e30;
-  padding: 20px;
-  margin-bottom: 18px;
-  border-radius: 15px;
-  border: 1px solid #303b55;
+.content {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
-h3 {
-  color: #d0a7ff;
-  margin-top: 0;
+.sidebar {
+  background: var(--light);
+  padding: 16px;
 }
 
-input {
+.profile-photo {
+  display: block;
   width: 100%;
-  padding: 15px;
-  border-radius: 9px;
-  border: 1px solid #49546e;
-  background: #0b1220;
-  color: white;
-  margin: 10px 0;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  background: #dce6eb;
+  margin-bottom: 15px;
+}
+
+.section {
+  margin-bottom: 19px;
+}
+
+.section-title {
+  color: var(--teal);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 5px;
+  border-bottom: 1px solid #d2dfe3;
+  padding-bottom: 4px;
+}
+
+.sidebar p,
+.sidebar li {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.sidebar p {
+  margin: 3px 0;
+}
+
+.sidebar ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.main {
+  min-width: 0;
+}
+
+.profile-text {
+  font-size: 14px;
+  text-align: justify;
+  margin: 0 0 14px;
+}
+
+.job {
+  margin-bottom: 15px;
+  break-inside: avoid;
+}
+
+.job-date {
+  font-weight: 700;
+  color: var(--navy);
   font-size: 15px;
 }
 
-button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 9px;
-  background: #8b5cf6;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 10px;
-  cursor: pointer;
+.company {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
 }
 
-button:active {
-  opacity: .7;
+.position {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 14px;
 }
 
-.green {
-  background: #059669;
+.job ul {
+  padding-left: 18px;
+  margin: 3px 0;
+  font-size: 13.5px;
 }
 
-.gray {
-  background: #475569;
+.education {
+  margin-bottom: 13px;
+  break-inside: avoid;
 }
 
-video {
-  width: 100%;
-  margin-top: 15px;
-  border-radius: 10px;
-  background: black;
+.education strong {
+  color: var(--navy);
 }
 
-iframe {
-  width: 100%;
-  height: 350px;
-  border: 0;
-  border-radius: 10px;
-  margin-top: 15px;
-  background: white;
-}
-
-.status {
-  color: #a5b4fc;
-  font-size: 13px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
+.education p {
+  font-size: 13.5px;
+  margin: 2px 0;
 }
 
 .footer {
   text-align: center;
-  color: #64748b;
-  font-size: 12px;
-  padding: 20px;
+  color: var(--teal);
+  font-size: clamp(15px, 2vw, 23px);
+  font-weight: 700;
+  margin-top: 24px;
+  padding-top: 10px;
+}
+
+.contact-link {
+  color: var(--navy);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  max-width: 1100px;
+  margin: 18px auto;
+  text-align: center;
+}
+
+.print-button {
+  border: none;
+  background: var(--navy);
+  color: white;
+  padding: 12px 25px;
+  font-family: inherit;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.print-button:hover {
+  background: var(--teal);
+}
+
+@media(max-width: 700px) {
+  body {
+    padding: 10px 5px;
+  }
+
+  .resume {
+    padding: 20px 15px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .profile-photo {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .sidebar .section {
+    margin-bottom: 8px;
+  }
+
+  .sidebar .full-section {
+    grid-column: 1 / -1;
+  }
+
+  .profile-text {
+    text-align: left;
+  }
+
+  .footer {
+    line-height: 1.5;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body {
+    background: white;
+    padding: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .resume {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  .content {
+    grid-template-columns: 30% 1fr;
+    gap: 16px;
+  }
+
+  .sidebar {
+    display: block;
+  }
+
+  .profile-photo {
+    width: 100%;
+  }
+
+  .section, .job, .education {
+    break-inside: avoid;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="resume">
 
-<div class="header">
-<h1>FAIRY VIDEO DOWNLOADER</h1>
-<p>Video Preview & MP4 Downloader</p>
+  <header class="header">
+    <h1 class="name">
+      ว่าที่ร้อยตรี ธนพนธ์ ลิขิตปัญญาวัฒน์
+    </h1>
+    <div class="subtitle">
+      OCCUPATIONAL HEALTH &amp; SAFETY | INDUSTRIAL OPERATIONS
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+      <img
+        src="profile.jpg"
+        alt="รูปโปรไฟล์"
+        class="profile-photo"
+      >
+
+      <section class="section">
+        <h2 class="section-title">ข้อมูลส่วนตัว</h2>
+        <p><strong>ชื่อเล่น:</strong> แบงค์</p>
+        <p><strong>จังหวัด:</strong> สระบุรี</p>
+      </section>
+
+      <section class="section full-section">
+        <h2 class="section-title">ข้อมูลติดต่อ</h2>
+        <p><strong>โทรศัพท์:</strong></p>
+        <p>เพิ่มเบอร์โทรศัพท์ของคุณ</p>
+        <p><strong>Email:</strong></p>
+        <p>เพิ่มอีเมลของคุณ</p>
+        <p><strong>ที่อยู่:</strong> สระบุรี</p>
+      </section>
+
+      <section class="section full-section">
+        <h2 class="section-title">จุดแข็ง</h2>
+        <ul>
+          <li>ความรู้ด้านอาชีวอนามัยและความปลอดภัย</li>
+          <li>พื้นฐานเทคโนโลยีวิศวกรรมและงานซ่อมบำรุง</li>
+          <li>ประสบการณ์ทั้งงานผลิต พลังงาน และอุตสาหกรรม</li>
+          <li>รับผิดชอบ ตรงต่อเวลา และทำงานเป็นทีมได้ดี</li>
+        </ul>
+      </section>
+
+      <section class="section full-section">
+        <h2 class="section-title">เป้าหมายอาชีพ</h2>
+        <p>
+          มุ่งเติบโตในสายงานความปลอดภัยและอาชีวอนามัย
+          พร้อมนำประสบการณ์หน้างานและพื้นฐานด้านวิศวกรรม
+          มาช่วยลดความเสี่ยง ยกระดับมาตรฐาน
+          และสร้างวัฒนธรรมความปลอดภัยในองค์กร
+        </p>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT -->
+    <main class="main">
+
+      <section class="section">
+        <h2 class="section-title">PROFILE</h2>
+        <p class="profile-text">
+          บัณฑิตด้านอาชีวอนามัยและความปลอดภัยที่มีพื้นฐาน
+          เทคโนโลยีวิศวกรรมซ่อมบำรุง และประสบการณ์ทำงานจริง
+          ในองค์กรขนาดใหญ่ ทั้งงานควบคุมการผลิต งานตรวจสอบ
+          ความปลอดภัย/คุณภาพ และงานฝึกปฏิบัติด้านความปลอดภัย
+          เหมาะกับบทบาทที่ต้องอาศัยความละเอียดรอบคอบ
+          การประสานงาน และการควบคุมมาตรฐานหน้างาน
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">ประสบการณ์การทำงาน</h2>
+
+        <div class="job">
+          <div class="job-date">
+            พ.ศ. 2569 | บริษัท ปูนซีเมนต์นครหลวง จำกัด (มหาชน) — SCG
+          </div>
+          <div class="position">
+            เจ้าหน้าที่ความปลอดภัยในการทำงาน (ฝึกงาน)
+          </div>
+          <ul>
+            <li>สนับสนุนงานด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน</li>
+            <li>ตรวจสอบและประเมินความเสี่ยง เพื่อวางแผนป้องกันและลดอุบัติเหตุ</li>
+            <li>ส่งเสริมความรู้และจิตสำนึกด้านความปลอดภัยให้กับบุคลากร</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-date">
+            พ.ศ. 2566 | บริษัท เครือเจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) — CPF
+          </div>
+          <div class="position">
+            หัวหน้าควบคุมไลน์การผลิต
+          </div>
+          <ul>
+            <li>ควบคุม ดูแล และติดตามการดำเนินงานของไลน์การผลิตให้เป็นไปตามเป้าหมาย</li>
+            <li>ประสานงานระหว่างแผนกและทีมงานอย่างมีประสิทธิภาพ</li>
+            <li>ส่งเสริมวัฒนธรรมความปลอดภัยและรักษามาตรฐานคุณภาพผลิตภัณฑ์</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-date">
+            พ.ศ. 2565 | บริษัท ปตท. น้ำมันและการค้าปลีก จำกัด (มหาชน) — PTTOR
+          </div>
+          <div class="position">
+            พนักงานปฏิบัติงานด้านความปลอดภัยและตรวจสอบคุณภาพ
+          </div>
+          <ul>
+            <li>ตรวจสอบและตรวจสภาพน้ำมันเชื้อเพลิงอย่างถูกต้องและเป็นระบบ</li>
+            <li>ปฏิบัติงานตามมาตรฐานความปลอดภัยและความถูกต้องแม่นยำทุกขั้นตอน</li>
+            <li>ตรวจสอบและดูแลความเรียบร้อยตามมาตรฐานบริษัทอย่างเคร่งครัด</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">ประวัติการศึกษา</h2>
+
+        <div class="education">
+          <strong>พ.ศ. 2565–2569 | ปริญญาตรี</strong>
+          <p>คณะสาธารณสุขศาสตร์ สาขาอาชีวอนามัยและความปลอดภัย</p>
+          <p>มหาวิทยาลัยเฉลิมกาญจนา ระยอง</p>
+        </div>
+
+        <div class="education">
+          <strong>พ.ศ. 2563–2565 | ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)</strong>
+          <p>สาขาเทคโนโลยีวิศวกรรมซ่อมบำรุงอุตสาหกรรม</p>
+          <p>วิทยาลัยเทคนิคท่าหลวงซิเมนต์ไทยอนุสรณ์</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    พร้อมเรียนรู้ • พร้อมรับผิดชอบ • พร้อมพัฒนามาตรฐานความปลอดภัยไปกับองค์กร
+  </footer>
+
 </div>
 
-<!-- WEBSITE SECTION -->
-<div class="card">
-
-<h3>01. เปิดเว็บไซต์วิดีโอ</h3>
-
-<input
-id="pageUrl"
-type="url"
-placeholder="ใส่ URL เว็บไซต์">
-
-<button onclick="openWebsite()">
-เปิดเว็บไซต์
-</button>
-
-<div id="websiteStatus" class="status"></div>
-
-<div id="websiteArea"></div>
-
+<div class="actions">
+  <button class="print-button" onclick="window.print()">
+    พิมพ์ / บันทึกเรซูเม่เป็น PDF
+  </button>
 </div>
-
-<!-- MP4 SECTION -->
-<div class="card">
-
-<h3>02. ดาวน์โหลดวิดีโอ MP4</h3>
-
-<input
-id="videoUrl"
-type="url"
-placeholder="ใส่ URL ไฟล์ MP4">
-
-<button onclick="previewVideo()">
-ดูตัวอย่างวิดีโอ
-</button>
-
-<video id="player" controls playsinline hidden></video>
-
-<button class="green" onclick="downloadVideo()">
-ดาวน์โหลดวิดีโอ
-</button>
-
-<div id="videoStatus" class="status"></div>
-
-</div>
-
-<!-- HELP -->
-<div class="card">
-
-<h3>03. วิธีใช้งาน</h3>
-
-<p>1. วาง URL เว็บไซต์ในช่องแรก</p>
-<p>2. กดเปิดเว็บไซต์</p>
-<p>3. หากมี URL ไฟล์ MP4 ที่ได้รับอนุญาต ให้นำมาวางในช่องที่สอง</p>
-<p>4. กดดูตัวอย่างและดาวน์โหลด</p>
-
-</div>
-
-<div class="footer">
-FAIRY VIDEO DOWNLOADER V2.0
-</div>
-
-</div>
-
-<script>
-
-function openWebsite() {
-
-  const url = document.getElementById("pageUrl").value.trim();
-  const status = document.getElementById("websiteStatus");
-  const area = document.getElementById("websiteArea");
-
-  if (!url) {
-    alert("กรุณาใส่ URL เว็บไซต์");
-    return;
-  }
-
-  try {
-    const parsed = new URL(url);
-
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw new Error();
-    }
-
-    area.innerHTML = "";
-
-    const link = document.createElement("a");
-    link.href = parsed.href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "เปิดเว็บไซต์ในแท็บใหม่";
-    link.style.color = "#c4b5fd";
-
-    area.appendChild(link);
-
-    status.textContent =
-      "เปิดลิงก์ในแท็บใหม่ หากเว็บไซต์ไม่อนุญาตให้ฝังหน้าเว็บ จะยังสามารถเข้าชมผ่านแท็บใหม่ได้";
-
-    window.open(parsed.href, "_blank", "noopener");
-
-  } catch (error) {
-    status.textContent = "URL ไม่ถูกต้อง";
-  }
-}
-
-function previewVideo() {
-
-  const url = document.getElementById("videoUrl").value.trim();
-  const player = document.getElementById("player");
-  const status = document.getElementById("videoStatus");
-
-  if (!url) {
-    alert("กรุณาใส่ URL วิดีโอ");
-    return;
-  }
-
-  try {
-    const parsed = new URL(url);
-
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw new Error();
-    }
-
-    player.src = parsed.href;
-    player.hidden = false;
-    player.load();
-
-    status.textContent =
-      "กำลังโหลดตัวอย่าง หากเล่นไม่ได้ อาจเป็นเพราะรูปแบบไฟล์หรือสิทธิ์การเข้าถึง";
-
-  } catch (error) {
-    status.textContent = "URL ไม่ถูกต้อง";
-  }
-}
-
-async function downloadVideo() {
-
-  const url = document.getElementById("videoUrl").value.trim();
-  const status = document.getElementById("videoStatus");
-
-  if (!url) {
-    alert("กรุณาใส่ URL MP4");
-    return;
-  }
-
-  try {
-
-    const parsed = new URL(url);
-
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw new Error();
-    }
-
-    status.textContent = "กำลังตรวจสอบไฟล์...";
-
-    const response = await fetch(parsed.href);
-
-    if (!response.ok) {
-      throw new Error("เซิร์ฟเวอร์ไม่อนุญาตให้ดาวน์โหลด");
-    }
-
-    const blob = await response.blob();
-
-    if (!blob.size) {
-      throw new Error("ไม่พบข้อมูลวิดีโอ");
-    }
-
-    const objectUrl = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = objectUrl;
-    link.download = "video.mp4";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-
-    status.textContent =
-      "ส่งคำขอดาวน์โหลดแล้ว หากเบราว์เซอร์อนุญาตจะบันทึกไฟล์ให้";
-
-  } catch (error) {
-
-    status.textContent =
-      "ดาวน์โหลดไม่สำเร็จ: " + error.message +
-      " อาจเกิดจาก CORS หรือการจำกัดสิทธิ์ของเซิร์ฟเวอร์";
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "ลองเปิด URL วิดีโอโดยตรง";
-    link.style.color = "#c4b5fd";
-    link.style.display = "block";
-    link.style.marginTop = "12px";
-
-    status.appendChild(link);
-  }
-}
-
-</script>
 
 </body>
 </html>
